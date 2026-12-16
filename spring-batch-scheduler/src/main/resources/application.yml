@@ -1,4 +1,22 @@
 spring:
   batch:
     job:
+      # don't run the job when the application starts: the scheduler starts it
       enabled: false
+
+app:
+  schedule:
+    # when the scheduler runs the job: second, minute, hour, day of month, month, day of week
+    cron: "*/10 * * * * *"
+    # whether the schedule is on when the application starts
+    enabled: false
+  # the CSV file with the persons to convert
+  input-file: classpath:csv/persons.csv
+  # the file the converted persons are written to, created or overwritten by every run
+  output-file: file:target/persons.txt
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO
+    org.springframework.batch: INFO

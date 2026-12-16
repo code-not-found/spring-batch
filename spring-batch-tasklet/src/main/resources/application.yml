@@ -1,0 +1,12 @@
+app:
+  # the folder with the CSV files to convert: the job reads all *.csv files in it, and deletes them
+  # when they are all converted
+  input-dir: target/inputs
+  # the file the converted persons are written to, created or overwritten by the job
+  output-file: file:target/persons.txt
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO
+    org.springframework.batch: INFO

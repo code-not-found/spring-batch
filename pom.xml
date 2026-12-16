@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!--
+    Aggregator used to build and analyze all tutorials in one go (CI, Sonar).
+    It is NOT a parent: every tutorial is a standalone Maven project that can be
+    copied and built on its own.
+  -->
+  <groupId>com.codenotfound</groupId>
+  <artifactId>spring-batch-tutorials</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>spring-batch-tutorials</name>
+  <description>Spring Batch tutorials</description>
+  <url>https://github.com/code-not-found/spring-batch</url>
+
+  <modules>
+    <module>spring-batch-hello-world</module>
+    <module>spring-batch-capitalize-names</module>
+    <module>spring-batch-itemreader</module>
+    <module>spring-batch-itemwriter</module>
+    <module>spring-batch-tasklet</module>
+    <module>spring-batch-embedded-database</module>
+    <module>spring-batch-scheduler</module>
+    <module>spring-batch-task</module>
+  </modules>
+
+</project>
