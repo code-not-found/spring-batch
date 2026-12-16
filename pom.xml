@@ -21,6 +21,7 @@
     <module>spring-batch-hello-world</module>
     <module>spring-batch-capitalize-names</module>
     <module>spring-batch-itemreader</module>
+    <module>spring-batch-itemwriter</module>
   </modules>
 
 </project>

@@ -1,27 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-
-  <groupId>com.codenotfound</groupId>
-  <artifactId>spring-batch-itemwriter</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
-  <packaging>jar</packaging>
-
-  <name>spring-batch-itemwriter</name>
-  <description>Spring Batch ItemWriter Example</description>
-  <url>https://www.codenotfound.com/spring-batch</url>
 
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>2.1.5.RELEASE</version>
+    <version>4.2.0</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
+  <groupId>com.codenotfound</groupId>
+  <artifactId>spring-batch-itemwriter</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+
+  <name>spring-batch-itemwriter</name>
+  <description>Spring Batch ItemWriter Example</description>
+  <url>https://github.com/code-not-found/spring-batch/tree/master/spring-batch-itemwriter</url>
+
   <properties>
-    <java.version>11</java.version>
+    <java.version>25</java.version>
   </properties>
 
   <dependencies>
@@ -29,14 +27,10 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-batch</artifactId>
     </dependency>
+
     <dependency>
       <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-test</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.batch</groupId>
-      <artifactId>spring-batch-test</artifactId>
+      <artifactId>spring-boot-starter-batch-test</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -49,5 +43,19 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <!-- hides JVM warnings in the test output that are not caused by our code: the Mockito agent
+        being loaded dynamically and the class data sharing warning it causes -->
+      <id>quiet-tests</id>
+      <activation>
+        <jdk>[24,)</jdk>
+      </activation>
+      <properties>
+        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading</argLine>
+      </properties>
+    </profile>
+  </profiles>
 
 </project>
