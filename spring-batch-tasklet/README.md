@@ -74,7 +74,9 @@ spring-batch-tasklet
     │       └── application.yml
     └── test
         ├── java/com/codenotfound
-        │   └── SpringBatchApplicationTests.java
+        │   ├── SpringBatchApplicationTests.java
+        │   └── batch
+        │       └── FileDeletingTaskletTests.java
         └── resources/csv
             ├── persons1.csv
             └── persons2.csv
@@ -375,7 +377,20 @@ class SpringBatchApplicationTests {
 }
 ```
 
-Run the test with the following command in the project folder:
+A tasklet is a plain Java object too. `FileDeletingTaskletTests` calls `execute()` directly: it passes `null` for the `StepContribution` and the `ChunkContext`, which our tasklet doesn't use, and checks that the tasklet throws an exception when the folder doesn't exist.
+
+```java
+  @Test
+  void failsWhenTheFolderDoesNotExist() {
+    FileDeletingTasklet tasklet = new FileDeletingTasklet(inputDir.resolve("missing"), "*.csv");
+
+    assertThatThrownBy(() -> tasklet.execute(null, null))
+        .isInstanceOf(UncheckedIOException.class)
+        .hasCauseInstanceOf(NoSuchFileException.class);
+  }
+```
+
+Run the tests with the following command in the project folder:
 
 ```bash
 ./mvnw test
