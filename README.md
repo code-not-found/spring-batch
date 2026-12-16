@@ -24,7 +24,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring Batch Hello World Example](spring-batch-hello-world/README.md) | Create a job with a step that reads a CSV file, turns every line into a greeting and writes the greetings to a file | Being updated |
+| [Spring Batch Hello World Example](spring-batch-hello-world/README.md) | Create a job with a step that reads a CSV file, turns every line into a greeting and writes the greetings to a file | Up to date |
 | [Spring Batch Capitalize Names Example](spring-batch-capitalize-names/README.md) | Read person records from a CSV file, convert them with an item processor and write them as delimited lines | Being updated |
 
 ### Reading and Writing Files

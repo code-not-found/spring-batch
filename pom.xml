@@ -18,6 +18,7 @@
   <url>https://github.com/code-not-found/spring-batch</url>
 
   <modules>
+    <module>spring-batch-hello-world</module>
   </modules>
 
 </project>
