@@ -22,26 +22,26 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 ### Basics
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring Batch Hello World Example](spring-batch-hello-world/README.md) | Create a job with a step that reads a CSV file, turns every line into a greeting and writes the greetings to a file | Up to date |
-| [Spring Batch Capitalize Names Example](spring-batch-capitalize-names/README.md) | Read person records from a CSV file, convert them with an item processor and write them as delimited lines | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring Batch Hello World Example](spring-batch-hello-world/README.md) | Create a job with a step that reads a CSV file, turns every line into a greeting and writes the greetings to a file |
+| [Spring Batch Capitalize Names Example](spring-batch-capitalize-names/README.md) | Read person records from a CSV file, convert them with an item processor and write them as delimited lines |
 
 ### Reading and Writing Files
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring Batch ItemReader Example](spring-batch-itemreader/README.md) | Build a `FlatFileItemReader` from its parts: line tokenizer, field set mapper and header lines to skip | Up to date |
-| [Spring Batch ItemWriter Example](spring-batch-itemwriter/README.md) | Build a `FlatFileItemWriter` from its parts: field extractor and line aggregator | Up to date |
-| [Spring Batch Tasklet Example](spring-batch-tasklet/README.md) | Read several input files in one step, then delete them in a second step with a tasklet | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring Batch ItemReader Example](spring-batch-itemreader/README.md) | Build a `FlatFileItemReader` from its parts: line tokenizer, field set mapper and header lines to skip |
+| [Spring Batch ItemWriter Example](spring-batch-itemwriter/README.md) | Build a `FlatFileItemWriter` from its parts: field extractor and line aggregator |
+| [Spring Batch Tasklet Example](spring-batch-tasklet/README.md) | Read several input files in one step, then delete them in a second step with a tasklet |
 
 ### Running Jobs
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring Batch Embedded Database Example](spring-batch-embedded-database/README.md) | Store the job metadata (job instances, executions, step executions) in an embedded H2 database | Up to date |
-| [Spring Batch Scheduler Example](spring-batch-scheduler/README.md) | Run a job on a schedule and switch the schedule on and off with a REST call | Up to date |
-| [Spring Batch Task Example](spring-batch-task/README.md) | Run a job as a short-lived Spring Cloud Task that records every run in a database | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring Batch Embedded Database Example](spring-batch-embedded-database/README.md) | Store the job metadata (job instances, executions, step executions) in an embedded H2 database |
+| [Spring Batch Scheduler Example](spring-batch-scheduler/README.md) | Run a job on a schedule and switch the schedule on and off with a REST call |
+| [Spring Batch Task Example](spring-batch-task/README.md) | Run a job as a short-lived Spring Cloud Task that records every run in a database |
 
 ## Requirements
 
