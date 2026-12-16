@@ -1,42 +1,39 @@
 package com.codenotfound.batch;
 
-import java.io.File;
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.stream.Stream;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.batch.core.StepContribution;
-import org.springframework.batch.core.UnexpectedJobExecutionException;
+import org.springframework.batch.core.step.StepContribution;
 import org.springframework.batch.core.scope.context.ChunkContext;
 import org.springframework.batch.core.step.tasklet.Tasklet;
-import org.springframework.batch.repeat.RepeatStatus;
-import org.springframework.core.io.Resource;
+import org.springframework.batch.infrastructure.repeat.RepeatStatus;
 
 public class FileDeletingTasklet implements Tasklet {
 
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(FileDeletingTasklet.class);
+  private static final Logger LOGGER = LoggerFactory.getLogger(FileDeletingTasklet.class);
 
-  private Resource directory;
+  private final Path directory;
+  private final String glob;
 
-  public FileDeletingTasklet(Resource directory) {
+  public FileDeletingTasklet(Path directory, String glob) {
     this.directory = directory;
+    this.glob = glob;
   }
 
   @Override
-  public RepeatStatus execute(StepContribution stepContribution,
-      ChunkContext chunkContext) {
-    try (Stream<Path> walk =
-        Files.walk(Paths.get(directory.getFile().getPath()))) {
-      walk.filter(Files::isRegularFile).map(Path::toFile)
-          .forEach(File::delete);
+  public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) {
+    try (DirectoryStream<Path> files = Files.newDirectoryStream(directory, glob)) {
+      for (Path file : files) {
+        Files.delete(file);
+        LOGGER.info("deleted '{}'", file.getFileName());
+      }
     } catch (IOException e) {
-      LOGGER.error("error deleting files", e);
-      throw new UnexpectedJobExecutionException(
-          "unable to delete files");
+      throw new UncheckedIOException("unable to delete the files in " + directory, e);
     }
 
     return RepeatStatus.FINISHED;

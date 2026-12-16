@@ -1,96 +1,97 @@
 package com.codenotfound.batch;
 
-import java.io.IOException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.batch.core.Job;
-import org.springframework.batch.core.Step;
-import org.springframework.batch.core.configuration.annotation.JobBuilderFactory;
-import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
-import org.springframework.batch.item.file.FlatFileItemReader;
-import org.springframework.batch.item.file.FlatFileItemWriter;
-import org.springframework.batch.item.file.MultiResourceItemReader;
-import org.springframework.batch.item.file.builder.FlatFileItemReaderBuilder;
-import org.springframework.batch.item.file.builder.FlatFileItemWriterBuilder;
-import org.springframework.batch.item.file.builder.MultiResourceItemReaderBuilder;
+import java.nio.file.Path;
+
+import org.springframework.batch.core.configuration.annotation.StepScope;
+import org.springframework.batch.core.job.Job;
+import org.springframework.batch.core.job.builder.JobBuilder;
+import org.springframework.batch.core.repository.JobRepository;
+import org.springframework.batch.core.step.Step;
+import org.springframework.batch.core.step.builder.StepBuilder;
+import org.springframework.batch.infrastructure.item.file.FlatFileItemReader;
+import org.springframework.batch.infrastructure.item.file.FlatFileItemWriter;
+import org.springframework.batch.infrastructure.item.file.MultiResourceItemReader;
+import org.springframework.batch.infrastructure.item.file.builder.FlatFileItemReaderBuilder;
+import org.springframework.batch.infrastructure.item.file.builder.FlatFileItemWriterBuilder;
+import org.springframework.batch.infrastructure.item.file.builder.MultiResourceItemReaderBuilder;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
-import org.springframework.core.io.support.ResourcePatternResolver;
+import org.springframework.core.io.WritableResource;
+
 import com.codenotfound.model.Person;
 
 @Configuration
 public class CapitalizeNamesJobConfig {
 
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(CapitalizeNamesJobConfig.class);
+  private static final String INPUT_FILES = "*.csv";
 
   @Bean
-  public Job capitalizeNamesJob(JobBuilderFactory jobBuilders,
-      StepBuilderFactory stepBuilders) {
-    return jobBuilders.get("capitalizeNamesJob")
-        .start(capitalizeNamesStep(stepBuilders))
-        .next(deleteFilesStep(stepBuilders)).build();
+  public Job capitalizeNamesJob(JobRepository jobRepository, Step capitalizeNamesStep,
+      Step deleteFilesStep) {
+    return new JobBuilder("capitalizeNamesJob", jobRepository)
+        .start(capitalizeNamesStep)
+        .next(deleteFilesStep)
+        .build();
   }
 
   @Bean
-  public Step capitalizeNamesStep(StepBuilderFactory stepBuilders) {
-    return stepBuilders.get("capitalizeNamesStep")
-        .<Person, Person>chunk(10).reader(multiItemReader())
-        .processor(itemProcessor()).writer(itemWriter()).build();
+  public Step capitalizeNamesStep(JobRepository jobRepository,
+      MultiResourceItemReader<Person> reader, PersonItemProcessor processor,
+      FlatFileItemWriter<Person> writer) {
+    return new StepBuilder("capitalizeNamesStep", jobRepository)
+        .<Person, Person>chunk(10)
+        .reader(reader)
+        .processor(processor)
+        .writer(writer)
+        .build();
   }
 
   @Bean
-  public Step deleteFilesStep(StepBuilderFactory stepBuilders) {
-    return stepBuilders.get("deleteFilesStep")
-        .tasklet(fileDeletingTasklet()).build();
+  public Step deleteFilesStep(JobRepository jobRepository, FileDeletingTasklet fileDeletingTasklet) {
+    return new StepBuilder("deleteFilesStep", jobRepository)
+        .tasklet(fileDeletingTasklet)
+        .build();
   }
 
   @Bean
-  public MultiResourceItemReader<Person> multiItemReader() {
-    ResourcePatternResolver patternResolver =
-        new PathMatchingResourcePatternResolver();
-    Resource[] resources = null;
-    try {
-      resources = patternResolver
-          .getResources("file:target/test-inputs/*.csv");
-    } catch (IOException e) {
-      LOGGER.error("error reading files", e);
-    }
-
+  @StepScope
+  public MultiResourceItemReader<Person> reader(@Value("${app.input-dir}") Path inputDir) {
     return new MultiResourceItemReaderBuilder<Person>()
-        .name("multiPersonItemReader").delegate(itemReader())
-        .resources(resources).setStrict(true).build();
+        .name("multiPersonItemReader")
+        .resources(inputDir.toUri() + INPUT_FILES)
+        .delegate(personReader())
+        .strict(true)
+        .build();
   }
 
-  @Bean
-  public FlatFileItemReader<Person> itemReader() {
+  private FlatFileItemReader<Person> personReader() {
     return new FlatFileItemReaderBuilder<Person>()
-        .name("personItemReader").delimited()
-        .names(new String[] {"firstName", "lastName"})
-        .targetType(Person.class).build();
+        .name("personItemReader")
+        .delimited()
+        .names("firstName", "lastName")
+        .targetType(Person.class)
+        .build();
   }
 
   @Bean
-  public PersonItemProcessor itemProcessor() {
+  public PersonItemProcessor processor() {
     return new PersonItemProcessor();
   }
 
   @Bean
-  public FlatFileItemWriter<Person> itemWriter() {
+  public FlatFileItemWriter<Person> writer(@Value("${app.output-file}") WritableResource outputFile) {
     return new FlatFileItemWriterBuilder<Person>()
         .name("personItemWriter")
-        .resource(new FileSystemResource(
-            "target/test-outputs/persons.txt"))
-        .delimited().delimiter(", ")
-        .names(new String[] {"firstName", "lastName"}).build();
+        .resource(outputFile)
+        .delimited()
+        .delimiter(", ")
+        .names("firstName", "lastName")
+        .build();
   }
 
   @Bean
-  public FileDeletingTasklet fileDeletingTasklet() {
-    return new FileDeletingTasklet(
-        new FileSystemResource("target/test-inputs"));
+  public FileDeletingTasklet fileDeletingTasklet(@Value("${app.input-dir}") Path inputDir) {
+    return new FileDeletingTasklet(inputDir, INPUT_FILES);
   }
 }

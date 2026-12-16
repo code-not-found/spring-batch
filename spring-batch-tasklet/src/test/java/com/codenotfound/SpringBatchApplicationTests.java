@@ -1,80 +1,58 @@
 package com.codenotfound;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import java.io.File;
+
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.batch.core.Job;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.launch.NoSuchJobException;
-import org.springframework.batch.test.JobLauncherTestUtils;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.springframework.batch.core.BatchStatus;
+import org.springframework.batch.core.job.JobExecution;
+import org.springframework.batch.test.JobOperatorTestUtils;
+import org.springframework.batch.test.context.SpringBatchTest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.test.context.junit4.SpringRunner;
-import org.springframework.util.FileSystemUtils;
-import com.codenotfound.batch.BatchConfig;
-import com.codenotfound.batch.CapitalizeNamesJobConfig;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(
-    classes = {SpringBatchApplicationTests.BatchTestConfig.class})
-public class SpringBatchApplicationTests {
+@SpringBootTest(properties = "spring.batch.job.enabled=false")
+@SpringBatchTest
+class SpringBatchApplicationTests {
 
-  private static Path csvFilesPath, testInputsPath;
+  @TempDir
+  static Path workDir;
 
   @Autowired
-  private JobLauncherTestUtils jobLauncherTestUtils;
+  private JobOperatorTestUtils jobOperatorTestUtils;
 
-  @BeforeClass
-  public static void copyFiles()
-      throws URISyntaxException, IOException {
-    csvFilesPath = Paths.get(new ClassPathResource("csv").getURI());
-    testInputsPath = Paths.get("target/test-inputs");
-    try {
-      Files.createDirectory(testInputsPath);
-    } catch (Exception e) {
-      // if directory exists do nothing
+  @DynamicPropertySource
+  static void files(DynamicPropertyRegistry registry) {
+    registry.add("app.input-dir", () -> workDir.resolve("inputs").toString());
+    registry.add("app.output-file", () -> workDir.resolve("persons.txt").toUri().toString());
+  }
+
+  @BeforeEach
+  void copyInputFiles() throws IOException {
+    Path inputDir = Files.createDirectories(workDir.resolve("inputs"));
+    for (String file : new String[] {"persons1.csv", "persons2.csv"}) {
+      Files.copy(new ClassPathResource("csv/" + file).getInputStream(), inputDir.resolve(file));
     }
-
-    FileSystemUtils.copyRecursively(csvFilesPath, testInputsPath);
+    Files.writeString(inputDir.resolve("readme.txt"), "not a CSV file");
   }
 
   @Test
-  public void testHelloWorldJob() throws Exception {
-    JobExecution jobExecution = jobLauncherTestUtils.launchJob();
-    assertThat(jobExecution.getExitStatus().getExitCode())
-        .isEqualTo("COMPLETED");
+  void capitalizeNamesJob() throws Exception {
+    JobExecution jobExecution = jobOperatorTestUtils.startJob();
 
-    // check that all files are deleted
-    File testInput = testInputsPath.toFile();
-    assertThat(testInput.list().length).isEqualTo(0);
-  }
-
-  @Configuration
-  @Import({BatchConfig.class, CapitalizeNamesJobConfig.class})
-  static class BatchTestConfig {
-
-    @Autowired
-    private Job capitalizeNamesJob;
-
-    @Bean
-    JobLauncherTestUtils jobLauncherTestUtils()
-        throws NoSuchJobException {
-      JobLauncherTestUtils jobLauncherTestUtils =
-          new JobLauncherTestUtils();
-      jobLauncherTestUtils.setJob(capitalizeNamesJob);
-
-      return jobLauncherTestUtils;
-    }
+    assertThat(jobExecution.getStatus()).isEqualTo(BatchStatus.COMPLETED);
+    assertThat(Files.readAllLines(workDir.resolve("persons.txt"))).hasSize(8)
+        .startsWith("JESSICA, DOE").endsWith("JOE, DOE");
+    // the CSV files are deleted, other files are left alone
+    assertThat(workDir.resolve("inputs")).isDirectoryNotContaining("glob:**.csv")
+        .isDirectoryContaining("glob:**/readme.txt");
   }
 }

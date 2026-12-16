@@ -33,7 +33,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | --- | --- | --- |
 | [Spring Batch ItemReader Example](spring-batch-itemreader/README.md) | Build a `FlatFileItemReader` from its parts: line tokenizer, field set mapper and header lines to skip | Up to date |
 | [Spring Batch ItemWriter Example](spring-batch-itemwriter/README.md) | Build a `FlatFileItemWriter` from its parts: field extractor and line aggregator | Up to date |
-| [Spring Batch Tasklet Example](spring-batch-tasklet/README.md) | Read several input files in one step, then delete them in a second step with a tasklet | Being updated |
+| [Spring Batch Tasklet Example](spring-batch-tasklet/README.md) | Read several input files in one step, then delete them in a second step with a tasklet | Up to date |
 
 ### Running Jobs
 

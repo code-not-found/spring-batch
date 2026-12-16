@@ -22,6 +22,7 @@
     <module>spring-batch-capitalize-names</module>
     <module>spring-batch-itemreader</module>
     <module>spring-batch-itemwriter</module>
+    <module>spring-batch-tasklet</module>
   </modules>
 
 </project>
