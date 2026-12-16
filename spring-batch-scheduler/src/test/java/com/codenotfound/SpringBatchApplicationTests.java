@@ -1,51 +1,75 @@
 package com.codenotfound;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.batch.core.Job;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.launch.NoSuchJobException;
-import org.springframework.batch.test.JobLauncherTestUtils;
+import static org.awaitility.Awaitility.await;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-import org.springframework.test.context.junit4.SpringRunner;
-import com.codenotfound.batch.BatchConfig;
-import com.codenotfound.batch.CapitalizeNamesJobConfig;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(
-    classes = {SpringBatchApplicationTests.BatchTestConfig.class})
-public class SpringBatchApplicationTests {
+import com.codenotfound.batch.CapitalizeNamesJobScheduler;
+
+// runs the scheduler every second, to keep the test short
+@SpringBootTest(properties = "app.schedule.cron=* * * * * *")
+@AutoConfigureMockMvc
+class SpringBatchApplicationTests {
+
+  @TempDir
+  static Path outputDir;
 
   @Autowired
-  private JobLauncherTestUtils jobLauncherTestUtils;
+  private MockMvcTester mockMvc;
 
-  @Test
-  public void testConvertNamesJob() throws Exception {
-    JobExecution jobExecution = jobLauncherTestUtils.launchJob();
-    assertThat(jobExecution.getExitStatus().getExitCode())
-        .isEqualTo("COMPLETED");
+  @Autowired
+  private CapitalizeNamesJobScheduler scheduler;
+
+  @DynamicPropertySource
+  static void outputFile(DynamicPropertyRegistry registry) {
+    registry.add("app.output-file", () -> outputFile().toUri().toString());
   }
 
-  @Configuration
-  @Import({BatchConfig.class, CapitalizeNamesJobConfig.class})
-  static class BatchTestConfig {
+  private static Path outputFile() {
+    return outputDir.resolve("persons.txt");
+  }
 
-    @Autowired
-    private Job capitalizeNamesJob;
+  @BeforeEach
+  @AfterEach
+  void disableScheduleAndDeleteOutput() throws IOException {
+    scheduler.setEnabled(false);
+    Files.deleteIfExists(outputFile());
+  }
 
-    @Bean
-    JobLauncherTestUtils jobLauncherTestUtils()
-        throws NoSuchJobException {
-      JobLauncherTestUtils jobLauncherTestUtils =
-          new JobLauncherTestUtils();
-      jobLauncherTestUtils.setJob(capitalizeNamesJob);
+  @Test
+  void runsTheJobOnceTheScheduleIsEnabled() {
+    assertThat(mockMvc.get().uri("/schedule")).hasStatusOk()
+        .bodyJson().extractingPath("$.enabled").isEqualTo(false);
 
-      return jobLauncherTestUtils;
-    }
+    assertThat(mockMvc.post().uri("/schedule/enable")).hasStatusOk()
+        .bodyJson().extractingPath("$.enabled").isEqualTo(true);
+
+    await().atMost(Duration.ofSeconds(5))
+        .untilAsserted(() -> assertThat(outputFile()).hasContent("JOHN, DOE\nJANE, DOE"));
+
+    assertThat(mockMvc.post().uri("/schedule/disable")).hasStatusOk()
+        .bodyJson().extractingPath("$.enabled").isEqualTo(false);
+  }
+
+  @Test
+  void doesNotRunTheJobWhileTheScheduleIsDisabled() throws Exception {
+    scheduler.runJob();
+
+    assertThat(outputFile()).doesNotExist();
   }
 }
