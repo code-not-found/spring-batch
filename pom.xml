@@ -25,6 +25,7 @@
     <module>spring-batch-tasklet</module>
     <module>spring-batch-embedded-database</module>
     <module>spring-batch-scheduler</module>
+    <module>spring-batch-task</module>
   </modules>
 
 </project>

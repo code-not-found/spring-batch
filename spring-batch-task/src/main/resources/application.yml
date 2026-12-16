@@ -1,0 +1,21 @@
+spring:
+  application:
+    # also the name of the task
+    name: capitalize-names-task
+  cloud:
+    task:
+      batch:
+        # end the task with a non-zero exit code when the job fails
+        fail-on-job-failure: true
+
+app:
+  # the CSV file with the persons to convert
+  input-file: classpath:csv/persons.csv
+  # the file the converted persons are written to, created or overwritten by the job
+  output-file: file:target/persons.txt
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO
+    org.springframework.batch: INFO

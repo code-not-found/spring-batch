@@ -41,7 +41,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | --- | --- | --- |
 | [Spring Batch Embedded Database Example](spring-batch-embedded-database/README.md) | Store the job metadata (job instances, executions, step executions) in an embedded H2 database | Up to date |
 | [Spring Batch Scheduler Example](spring-batch-scheduler/README.md) | Run a job on a schedule and switch the schedule on and off with a REST call | Up to date |
-| [Spring Batch Task Example](spring-batch-task/README.md) | Run a job as a short-lived Spring Cloud Task that records every run in a database | Being updated |
+| [Spring Batch Task Example](spring-batch-task/README.md) | Run a job as a short-lived Spring Cloud Task that records every run in a database | Up to date |
 
 ## Requirements
 
@@ -51,7 +51,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 ## Looking for the old versions?
 
-These tutorials used to target Spring Boot 2.1 and Java 11. That code is still available under the [`legacy` tag](https://github.com/code-not-found/spring-batch/tree/legacy). The Spring Cloud Data Flow server of the old `spring-batch-admin` example was left out of this version: Spring Cloud Data Flow has had no open source release since 2.11.5 (September 2024), which runs on Spring Boot 2.7. The batch application of that example lives on as the [Spring Batch Task Example](spring-batch-task/README.md).
+These tutorials used to target Spring Boot 2.1 and Java 11. That code is still available under the [`legacy` tag](https://github.com/code-not-found/spring-batch/tree/legacy). The Spring Cloud Data Flow server of the old `spring-batch-admin` example was left out of this version: the open source [Spring Cloud Data Flow](https://github.com/spring-attic/spring-cloud-dataflow) project is archived, and its last release, 2.11.5 (September 2024), runs on Spring Boot 2.7. The batch application of that example lives on as the [Spring Batch Task Example](spring-batch-task/README.md).
 
 ## References
 
