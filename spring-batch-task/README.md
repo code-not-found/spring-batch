@@ -195,7 +195,7 @@ By default, a task that runs a job [records exit code 0, whatever the outcome of
 
 `spring.cloud.task.batch.fail-on-job-failure: true` fixes that: Spring Cloud Task then runs the jobs with its own `ApplicationRunner`, instead of Spring Boot's, and ends the task with exit code 1 when a job fails.
 
-That runner needs a `JobRegistry` bean, and Spring Boot 4 no longer creates one: Spring Batch 6 made the registry optional. Without it, the application doesn't start ("required a bean of type 'org.springframework.batch.core.configuration.JobRegistry' that could not be found"). `TaskConfig` provides one. A `MapJobRegistry` finds and registers all `Job` beans of the application by itself.
+That runner needs a `JobRegistry` bean, and Spring Boot 4 no longer creates one: Spring Batch 6 made the registry optional. Without it, the application doesn't start ("required a bean of type 'org.springframework.batch.core.configuration.JobRegistry' that could not be found"). `TaskConfig` provides one. A `MapJobRegistry` finds and registers all `Job` beans of the application by itself. This is reported as [spring-cloud-task#1055](https://github.com/spring-cloud/spring-cloud-task/issues/1055): once a Spring Cloud Task release fixes it, the bean is no longer needed.
 
 ```java
 package com.codenotfound.batch;
