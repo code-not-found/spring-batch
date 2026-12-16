@@ -23,6 +23,7 @@
     <module>spring-batch-itemreader</module>
     <module>spring-batch-itemwriter</module>
     <module>spring-batch-tasklet</module>
+    <module>spring-batch-embedded-database</module>
   </modules>
 
 </project>

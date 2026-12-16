@@ -39,7 +39,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring Batch Embedded Database Example](spring-batch-embedded-database/README.md) | Store the job metadata (job instances, executions, step executions) in an embedded H2 database | Being updated |
+| [Spring Batch Embedded Database Example](spring-batch-embedded-database/README.md) | Store the job metadata (job instances, executions, step executions) in an embedded H2 database | Up to date |
 | [Spring Batch Scheduler Example](spring-batch-scheduler/README.md) | Run a job on a schedule and switch the schedule on and off with a REST call | Being updated |
 | [Spring Batch Task Example](spring-batch-task/README.md) | Run a job as a short-lived Spring Cloud Task that records every run in a database | Being updated |
 
