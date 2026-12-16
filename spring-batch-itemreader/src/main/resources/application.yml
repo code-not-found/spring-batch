@@ -1,0 +1,11 @@
+app:
+  # the CSV file with the persons to convert, the first line is a header
+  input-file: classpath:csv/persons.csv
+  # the file the converted persons are written to, created or overwritten by the job
+  output-file: file:target/persons.txt
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO
+    org.springframework.batch: INFO
