@@ -1,5 +1,7 @@
 # Spring Batch Tasklet Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-batch-tasklet/)._
+
 This guide walks you through the process of adding a [Spring Batch](https://spring.io/projects/spring-batch) `Tasklet` step to a job, to clean up the input files once they are processed, with [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a Spring Boot application with a batch job of two steps. The firs
 
 ## What You Need
 
-* About 15 minutes
+* About 9 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the job keeps its state in memory, so you don't need a database.

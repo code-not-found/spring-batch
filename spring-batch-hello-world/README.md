@@ -1,5 +1,7 @@
 # Spring Batch Hello World Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-batch-hello-world/)._
+
 This guide walks you through the process of creating a [Spring Batch](https://spring.io/projects/spring-batch) _Hello World_ job with [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a Spring Boot application with a batch job that reads a person's 
 
 ## What You Need
 
-* About 15 minutes
+* About 10 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the job keeps its state in memory, so you don't need a database.
