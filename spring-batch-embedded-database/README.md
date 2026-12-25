@@ -1,5 +1,7 @@
 # Spring Batch Embedded Database Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-batch-embedded-database/)._
+
 This guide walks you through the process of storing the metadata of [Spring Batch](https://spring.io/projects/spring-batch) jobs in an embedded H2 database, with [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a Spring Boot application with a batch job that converts the name
 
 ## What You Need
 
-* About 15 minutes
+* About 7 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the H2 database runs inside the application.

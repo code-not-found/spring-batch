@@ -1,5 +1,7 @@
 # Spring Batch Task Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-batch-task/)._
+
 This guide walks you through the process of running a [Spring Batch](https://spring.io/projects/spring-batch) job as a [Spring Cloud Task](https://spring.io/projects/spring-cloud-task): a short-lived application that records every run, with [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a Spring Boot application that runs a batch job and stops. Spring
 
 ## What You Need
 
-* About 15 minutes
+* About 10 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the H2 database runs inside the application.
